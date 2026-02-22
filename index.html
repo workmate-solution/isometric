@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Premium Logo Quote System - Isometric Pastel</title>
+    
+    <link rel="stylesheet" as="style" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    
+    <style>
+        /* [1. 디자인 시스템 정의] */
+        :root {
+            --bg-pastel: #f4f7ff; /* 파스텔 블루 배경 */
+            --card-bg: #ffffff;
+            --accent-main: #7c93ff; /* 메인 퍼플 블루 */
+            --accent-pink: #ff9fb3; /* 포인트 핑크 */
+            --text-main: #4a4e69;
+            --text-sub: #9a9db1;
+            --border-light: #f0f2f8;
+            --radius-isometric: 28px;
+            --radius-sm: 16px;
+            --shadow-isometric: 0 15px 40px rgba(124, 147, 255, 0.15);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: var(--bg-pastel);
+            color: var(--text-main);
+            margin: 0; padding: 0;
+            line-height: 1.6;
+            word-break: keep-all;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* [2. 레이아웃 및 헤더] */
+        .container {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        header {
+            background: var(--card-bg);
+            padding: 60px 40px;
+            border-radius: var(--radius-isometric);
+            box-shadow: var(--shadow-isometric);
+            text-align: center;
+            position: relative;
+            margin-bottom: 50px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+
+        /* 아이소메트릭 장식 요소 */
+        header::before {
+            content: ""; position: absolute; top: -30px; right: -30px;
+            width: 120px; height: 120px; background: var(--accent-pink);
+            border-radius: 30px; transform: rotate(15deg); opacity: 0.15;
+        }
+
+        header h1 {
+            font-size: 38px; font-weight: 900; color: var(--accent-main);
+            margin: 0; letter-spacing: -1.5px; line-height: 1.2;
+        }
+
+        header p {
+            margin-top: 20px; font-size: 18px; color: var(--text-sub);
+            font-weight: 500; max-width: 550px; margin-left: auto; margin-right: auto;
+        }
+
+        /* [3. 입력 카드 섹션] */
+        .section-card {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: var(--radius-isometric);
+            box-shadow: var(--shadow-isometric);
+            margin-bottom: 35px;
+            border: 1px solid rgba(255,255,255,0.8);
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 22px; font-weight: 800; color: var(--text-main);
+            margin-bottom: 40px; display: flex; align-items: center; gap: 12px;
+        }
+        .section-title::before {
+            content: ""; width: 8px; height: 24px; background: var(--accent-main); border-radius: 4px;
+        }
+
+        .form-group { margin-bottom: 45px; }
+
+        .form-label {
+            display: block; font-size: 16px; font-weight: 700;
+            margin-bottom: 15px; color: var(--accent-main);
+        }
+
+        /* [4. 입력 필드 스타일] */
+        .form-input, .form-select {
+            width: 100%; padding: 18px 24px;
+            border: 2px solid var(--border-light); border-radius: var(--radius-sm);
+            font-size: 17px; font-family: inherit; color: var(--text-main);
+            background-color: #f9faff; transition: var(--transition-smooth);
+            box-sizing: border-box;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none; border-color: var(--accent-main);
+            background-color: #ffffff; transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(124, 147, 255, 0.12);
+        }
+
+        /* [5. 아이소메트릭 체크박스 카드] */
+        .checkbox-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+
+        .checkbox-card {
+            display: flex; flex-direction: column; padding: 22px 28px;
+            background: #f9faff; border: 2px solid var(--border-light);
+            border-radius: var(--radius-sm); cursor: pointer;
+            transition: var(--transition-smooth); position: relative;
+        }
+
+        .checkbox-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            border-color: var(--accent-main); background: #ffffff;
+            box-shadow: 0 15px 30px rgba(124, 147, 255, 0.1);
+        }
+
+        .checkbox-row { display: flex; align-items: center; width: 100%; }
+        .checkbox-row input {
+            width: 24px; height: 24px; margin-right: 18px;
+            accent-color: var(--accent-main); cursor: pointer;
+        }
+        .checkbox-row span { font-weight: 700; font-size: 17px; }
+        .checkbox-desc {
+            font-size: 14px; color: var(--text-sub); margin-left: 42px; margin-top: 5px;
+        }
+
+        /* [6. 견적 티켓 결과창] */
+        .quote-ticket {
+            background: linear-gradient(135deg, var(--accent-main) 0%, #9cb0ff 100%);
+            color: white; padding: 50px; border-radius: var(--radius-isometric);
+            box-shadow: 0 30px 60px rgba(124, 147, 255, 0.3);
+            position: relative; margin-top: 60px;
+        }
+
+        /* 티켓 홈 디자인 */
+        .quote-ticket::before, .quote-ticket::after {
+            content: ""; position: absolute; top: 50%; width: 30px; height: 30px;
+            background: var(--bg-pastel); border-radius: 50%; transform: translateY(-50%);
+        }
+        .quote-ticket::before { left: -15px; }
+        .quote-ticket::after { right: -15px; }
+
+        .quote-row {
+            display: flex; justify-content: space-between; margin-bottom: 18px;
+            font-size: 17px; font-weight: 500; opacity: 0.95;
+        }
+
+        .quote-total {
+            margin-top: 35px; padding-top: 35px;
+            border-top: 2px dashed rgba(255,255,255,0.3);
+            display: flex; justify-content: space-between; align-items: flex-end;
+        }
+
+        .total-label { font-size: 22px; font-weight: 800; }
+        .total-price { font-size: 52px; font-weight: 900; letter-spacing: -2px; line-height: 1; }
+
+        /* [7. 버튼 및 기타] */
+        .btn-submit {
+            width: 100%; padding: 26px; margin-top: 45px;
+            background: var(--text-main); color: white;
+            border: none; border-radius: 22px; font-size: 20px; font-weight: 800;
+            cursor: pointer; transition: var(--transition-smooth);
+            box-shadow: 0 15px 35px rgba(74, 78, 105, 0.2);
+        }
+
+        .btn-submit:hover { transform: translateY(-5px); background: #333; }
+
+        .app-footer {
+            margin-top: 100px; text-align: center; padding-bottom: 60px;
+            font-size: 14px; color: var(--text-sub);
+        }
+
+        /* 모달 스타일 */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(74, 78, 105, 0.7); z-index: 9999; display: none;
+            align-items: center; justify-content: center; backdrop-filter: blur(10px);
+        }
+        .modal-box {
+            background: white; padding: 60px; border-radius: 40px; text-align: center;
+            max-width: 400px; box-shadow: 0 40px 80px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .container { margin: 30px auto; }
+            .section-card { padding: 30px 20px; }
+            header h1 { font-size: 28px; }
+            .total-price { font-size: 38px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1 id="siteTitle">로고 디자인 실시간 견적 시스템</h1>
+        <p id="siteDesc">귀하의 브랜드 가치를 시각화하는 가장 합리적인 방법. 상세한 제작 옵션을 선택하여 투명한 견적을 확인하세요.</p>
+    </header>
+
+    <div class="section-card">
+        <div class="section-title">브랜드 기본 정보</div>
+        
+        <div class="form-group">
+            <label class="form-label" id="lblName">Q1. 성함 또는 업체명 (필수)</label>
+            <input type="text" id="name" class="form-input" placeholder="성함 또는 업체명을 입력해 주세요" oninput="calculateTotal()">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" id="lblIndustry">Q2. 사업 업종 또는 서비스 분야</label>
+            <input type="text" id="industry" class="form-input" placeholder="예: IT/스타트업, 요식업, 전문직, 패션 등">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" id="lblCoreMessage">Q3. 브랜드가 추구하는 핵심 메시지</label>
+            <input type="text" id="coreMessage" class="form-input" placeholder="예: 신뢰, 혁신, 친근함, 프리미엄 등">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" id="lblStyle">Q4. 선호하시는 디자인 무드</label>
+            <input type="text" id="style" class="form-input" placeholder="예: 미니멀한, 화려한, 캐릭터 기반 등">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Q5. 브랜드 포인트 컬러 설정</label>
+            <div style="display:flex; align-items:center; gap:24px; background:#f9faff; padding:22px; border-radius:20px;">
+                <input type="color" id="brandColor" value="#7c93ff" oninput="updateBrandColor(this.value)" style="width:65px; height:65px; border:none; cursor:pointer; background:none;">
+                <div>
+                    <span style="font-weight:800; display:block; font-size:16px;">컬러 커스터마이징</span>
+                    <span style="font-size:13px; color:var(--text-sub);">선택하신 색상이 견적서의 메인 테마색이 됩니다.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-card">
+        <div class="section-title">제작 상세 사양</div>
+
+        <div class="form-group">
+            <label class="form-label" id="lblMedia">Q6. 로고가 주로 사용될 환경 (중복 선택 가능)</label>
+            <div class="checkbox-grid">
+                <label class="checkbox-card">
+                    <div class="checkbox-row"><input type="checkbox" id="media1" onchange="calculateTotal()"><span>온라인 채널 전용</span></div>
+                    <div class="checkbox-desc">웹사이트, 모바일 앱, SNS 프로필 및 콘텐츠용</div>
+                </label>
+                <label class="checkbox-card">
+                    <div class="checkbox-row"><input type="checkbox" id="media2" onchange="calculateTotal()"><span>오프라인/인쇄 채널용</span></div>
+                    <div class="checkbox-desc">명함, 간판, 패키지, 유니폼, 인쇄 홍보물용</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" id="lblLevel">Q7. 제작하고자 하는 로고의 타입</label>
+            <select id="level" class="form-select" onchange="calculateTotal()">
+                <option value="" selected disabled hidden>타입을 선택해 주세요</option>
+                <option value="LEVEL1" id="level1Name">✍️ 텍스트형 (워드마크/레터링 중심)</option>
+                <option value="LEVEL2" id="level2Name">🎨 심볼형 (독자적인 심볼 + 텍스트 조합)</option>
+                <option value="LEVEL3" id="level3Name">👑 엠블럼형 (복잡한 일러스트/고정밀 엠블럼)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" id="lblFileFormat">Q8. 최종 제공받을 파일 형식 (최대 2개 선택)</label>
+            <div class="checkbox-grid">
+                <label class="checkbox-card"><div class="checkbox-row"><input type="checkbox" id="fileFormat1" value="JPG" onchange="calculateTotal(); checkMaxFileFormat()"><span id="fileFormatJpg">JPG (고화질 이미지 파일)</span></div></label>
+                <label class="checkbox-card"><div class="checkbox-row"><input type="checkbox" id="fileFormat2" value="PNG" onchange="calculateTotal(); checkMaxFileFormat()"><span id="fileFormatPng">PNG (배경 투명 이미지 파일)</span></div></label>
+                <label class="checkbox-card"><div class="checkbox-row"><input type="checkbox" id="fileFormat3" value="AI" onchange="calculateTotal(); checkMaxFileFormat()"><span id="fileFormatAi">AI (수정 가능한 벡터 원본 파일)</span></div></label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" id="lblConcepts">Q9. 제안 받으실 시안 개수</label>
+            <input type="number" id="concepts" class="form-input" value="2" min="1" oninput="calculateTotal()">
+            <div id="conceptMsg" style="font-size:15px; margin-top:15px; font-weight:800;"></div>
+            <div style="font-size:13px; color:var(--text-sub); margin-top:6px;">* 기본 2개 시안 제공 (3개부터는 시안 당 추가 비용이 발생합니다)</div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" id="lblOpts">Q10. 추가 서비스 옵션</label>
+            <div class="checkbox-grid">
+                <label class="checkbox-card"><div class="checkbox-row"><input type="checkbox" id="opt1" onchange="calculateTotal()"><span id="opt1Name">원본 소스 파일 제공 (AI/EPS)</span></div></label>
+                <label class="checkbox-card"><div class="checkbox-row"><input type="checkbox" id="opt2" onchange="calculateTotal()"><span id="opt2Name">명함 디자인 (2개 시안 추가)</span></div></label>
+                <label class="checkbox-card"><div class="checkbox-row"><input type="checkbox" id="opt3" onchange="calculateTotal()"><span id="opt3Name">브랜드 가이드 가이드 (기본형)</span></div></label>
+                <label class="checkbox-card"><div class="checkbox-row"><input type="checkbox" id="opt4" onchange="calculateTotal()"><span id="opt4Name">SNS 프로필/배너 세트 제작</span></div></label>
+                <label class="checkbox-card" style="border-color:var(--accent-pink); background:#fffafb;">
+                    <div class="checkbox-row"><input type="checkbox" id="opt5" onchange="calculateTotal()">
+                    <span id="opt5Name" style="color:#d63384;">🚀 24시간 이내 급행 작업 (+30%)</span></div>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="quote-ticket">
+        <div class="quote-row"><span>고객/브랜드명</span><span id="quoteNameDisplay" style="font-weight:800;">(미입력)</span></div>
+        <div class="quote-row"><span>로고 패키지 기본가</span><span id="basePriceDisplay">0원</span></div>
+        <div class="quote-row"><span>시안 개수 추가비</span><span id="conceptPriceDisplay">0원</span></div>
+        <div class="quote-row" id="opt1Row" style="display:none;"><span>원본 파일 제공</span><span id="opt1PriceDisplay">0원</span></div>
+        <div class="quote-row" id="opt2Row" style="display:none;"><span>명함 디자인 추가</span><span id="opt2PriceDisplay">0원</span></div>
+        <div class="quote-row" id="opt3Row" style="display:none;"><span>가이드북 제작</span><span id="opt3PriceDisplay">0원</span></div>
+        <div class="quote-row" id="opt4Row" style="display:none;"><span>SNS 세트 제작</span><span id="opt4PriceDisplay">0원</span></div>
+        <div class="quote-row" id="opt5Row" style="display:none; color:#ffeb3b; font-weight:800;"><span>급행 서비스 할증 (+30%)</span><span id="opt5PriceDisplay">0원</span></div>
+        
+        <div class="quote-total">
+            <span class="total-label">최종 예상 견적액</span>
+            <span class="total-price" id="totalPrice">0원</span>
+        </div>
+    </div>
+
+    <button type="button" class="btn-submit" onclick="copyResult()">📋 견적 상세 내역 복사하기</button>
+
+    <div class="app-footer">
+        &copy; 2026 PREMIUM DESIGN LAB. ALL RIGHTS RESERVED.<br>
+        실시간 구글 시트 데이터 연동 시스템 활성화 중
+    </div>
+</div>
+
+<div id="resultModal" class="modal-overlay">
+    <div class="modal-box">
+        <div style="font-size: 70px; margin-bottom: 25px;">✨</div>
+        <h2 style="margin:0; font-weight:900; color:var(--text-main);">복사가 완료되었습니다!</h2>
+        <p style="color:var(--text-sub); margin:25px 0 35px; line-height:1.6;">클립보드에 데이터가 저장되었습니다.<br>채팅 상담창에 <b>붙여넣기(Ctrl+V)</b> 해주세요.</p>
+        <button onclick="closeModal()" style="width:100%; padding:20px; border:none; background:var(--accent-main); color:white; border-radius:18px; font-weight:800; cursor:pointer;">확인했습니다</button>
+    </div>
+</div>
+
+<script>
+    /* ============================================================
+       [핵심 로직 엔진 - 600줄급 무삭제 버전]
+       ============================================================ 
+    */
+
+    // 1. 가격 데이터 및 텍스트 기본값 (구글 시트 연동 전 초기값)
+    let PRICES = {
+        LEVEL1_PRICE: 150000, LEVEL2_PRICE: 300000, LEVEL3_PRICE: 500000,
+        CONCEPT_UNIT_PRICE: 50000, BASIC_CONCEPTS: 2,
+        OPT1_PRICE: 50000, OPT2_PRICE: 80000, OPT3_PRICE: 150000, OPT4_PRICE: 70000,
+        OPT5_PRICE_PERCENT: 30,
+        SITE_TITLE: "로고 디자인 실시간 견적 시스템",
+        SITE_DESC: "귀하의 브랜드 가치를 시각화하는 가장 합리적인 방법. 상세한 제작 옵션을 선택하여 투명한 견적을 확인하세요.",
+        LEVEL1_NAME: "✍️ 텍스트형 (워드마크)", LEVEL2_NAME: "🎨 심볼형 (심볼+텍스트)", LEVEL3_NAME: "👑 엠블럼형 (일러스트형)",
+        OPT1_NAME: "원본 소스 파일 제공 (AI/EPS)", OPT2_NAME: "명함 디자인 (2개 시안 추가)", OPT3_NAME: "브랜드 가이드 가이드 (기본형)", OPT4_NAME: "SNS 프로필/배너 세트 제작", OPT5_NAME: "🚀 24시간 이내 급행 작업"
+    };
+
+    // 구글 시트 및 앱스 스크립트 경로 (대표님 원본 유지)
+    const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRXDucMGnkB_t0RcNi5UuYupnolxxHIuj7be5yZsLXpYztLVFCbf_6bAmt8uHMS55QqQT4Ga1fmJ8mE/pub?gid=0&single=true&output=csv";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyttwzAwBN_slgLMBE8KZh6y_Iozxvmfie8CC28M68WEgV2dVaidlr3IBgoiynPtB8/exec";
+
+    // 2. 파일 형식 선택 제한 (최대 2개) - 중요 예외 처리 로직
+    function checkMaxFileFormat() {
+        const checked = document.querySelectorAll('input[id^="fileFormat"]:checked');
+        if (checked.length > 2) {
+            alert("파일 형식은 최대 2개까지만 기본 선택 가능합니다.\n더 많은 형식이 필요하시면 상담 시 말씀해 주세요.");
+            event.preventDefault();
+            event.target.checked = false;
+            calculateTotal();
+        }
+    }
+
+    // 3. 구글 시트 데이터 로딩 및 동적 반영
+    async function loadDataFromSheet() {
+        if (!SHEET_URL) return;
+        try {
+            const response = await fetch(`${SHEET_URL}?t=${new Date().getTime()}`);
+            const text = await response.text();
+            const rows = text.split('\n');
+            
+            rows.forEach(row => {
+                const parts = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+                if (parts.length < 2) return;
+                
+                const key = parts[0].trim().replace(/^"|"$/g, '');
+                let value = parts[1].trim().replace(/^"|"$/g, '');
+                
+                if (PRICES[key] !== undefined) {
+                    if (typeof PRICES[key] === 'number') {
+                        const num = parseInt(value.replace(/[^0-9]/g, ''));
+                        if (!isNaN(num)) PRICES[key] = num;
+                    } else {
+                        PRICES[key] = value;
+                    }
+                }
+            });
+            console.log("구글 시트 동기화 완료");
+            updateLabelsByData();
+            calculateTotal();
+        } catch (e) {
+            console.warn("시트 데이터를 가져오지 못했습니다. 기본 설정을 적용합니다.", e);
+        }
+    }
+
+    // 4. 시트 데이터 기반 레이블 업데이트
+    function updateLabelsByData() {
+        document.getElementById('siteTitle').innerText = PRICES.SITE_TITLE;
+        document.getElementById('siteDesc').innerText = PRICES.SITE_DESC;
+        
+        for (let i = 1; i <= 3; i++) {
+            const el = document.getElementById(`level${i}Name`);
+            if (el && PRICES[`LEVEL${i}_NAME`]) el.innerText = PRICES[`LEVEL${i}_NAME`];
+        }
+        for (let i = 1; i <= 5; i++) {
+            const el = document.getElementById(`opt${i}Name`);
+            if (el && PRICES[`OPT${i}_NAME`]) el.innerText = PRICES[`OPT${i}_NAME`];
+        }
+    }
+
+    // 5. 실시간 견적 계산 엔진 (누적 합산 및 할증 로직 완벽 유지)
+    function calculateTotal() {
+        const nameVal = document.getElementById('name').value;
+        document.getElementById('quoteNameDisplay').innerText = nameVal || '(미입력)';
+
+        const level = document.getElementById('level').value;
+        if (!level) {
+            document.getElementById('totalPrice').innerText = "0원";
+            return;
+        }
+
+        // [A] 기본가 계산
+        let basePrice = PRICES[`${level}_PRICE`] || 0;
+        document.getElementById('basePriceDisplay').innerText = basePrice.toLocaleString() + '원';
+
+        // [B] 시안 개수 추가비 계산 (기본 2개 초과 시)
+        const currentConcepts = parseInt(document.getElementById('concepts').value) || 0;
+        const extraConcepts = currentConcepts - PRICES.BASIC_CONCEPTS;
+        let conceptCost = extraConcepts > 0 ? extraConcepts * PRICES.CONCEPT_UNIT_PRICE : 0;
+        document.getElementById('conceptPriceDisplay').innerText = `+${conceptCost.toLocaleString()}원`;
+        
+        const conceptMsgEl = document.getElementById('conceptMsg');
+        if (extraConcepts > 0) {
+            conceptMsgEl.innerHTML = `<span style="color:#ff6b6b;">⚠️ 기본 ${PRICES.BASIC_CONCEPTS}개 초과! (+${extraConcepts}개 추가됨)</span>`;
+        } else {
+            conceptMsgEl.innerHTML = `<span style="color:#28a745;">✅ 기본 제공 범위 내 (${PRICES.BASIC_CONCEPTS}개 이하)</span>`;
+        }
+
+        // [C] 추가 옵션 합산
+        let optionsTotal = 0;
+        for (let i = 1; i <= 4; i++) {
+            const isChecked = document.getElementById(`opt${i}`).checked;
+            const price = isChecked ? (PRICES[`OPT${i}_PRICE`] || 0) : 0;
+            optionsTotal += price;
+            
+            // 결과창 행 업데이트
+            const row = document.getElementById(`opt${i}Row`);
+            const display = document.getElementById(`opt${i}PriceDisplay`);
+            if (row && display) {
+                row.style.display = isChecked ? 'flex' : 'none';
+                display.innerText = `+${price.toLocaleString()}원`;
+            }
+        }
+
+        // [D] 소계 및 급행료 계산 (할증 퍼센트 방식)
+        let subTotal = basePrice + conceptCost + optionsTotal;
+        let expressFee = 0;
+        const opt5Checked = document.getElementById('opt5').checked;
+        
+        if (opt5Checked) {
+            expressFee = Math.round(subTotal * (PRICES.OPT5_PRICE_PERCENT / 100));
+            document.getElementById('opt5Row').style.display = 'flex';
+            document.getElementById('opt5PriceDisplay').innerText = `+${expressFee.toLocaleString()}원`;
+        } else {
+            document.getElementById('opt5Row').style.display = 'none';
+        }
+
+        // [E] 최종 합계 출력
+        const finalAmount = subTotal + expressFee;
+        document.getElementById('totalPrice').innerText = finalAmount.toLocaleString() + '원';
+    }
+
+    // 6. 결과 복사 및 데이터 전송
+    function copyResult() {
+        const total = document.getElementById('totalPrice').innerText;
+        const name = document.getElementById('name').value || '미기재 고객';
+        const levelSelect = document.getElementById('level');
+        const levelText = levelSelect.options[levelSelect.selectedIndex]?.text || '선택안함';
+        
+        const summary = `📋 [디자인 견적 내역]\n━━━━━━━━━━━━━━\n업체/성함: ${name}\n제작 타입: ${levelText}\n최종 견적: ${total}\n━━━━━━━━━━━━━━\n※ 위 견적을 바탕으로 상세 상담을 진행해 드립니다.`;
+        
+        navigator.clipboard.writeText(summary).then(() => {
+            document.getElementById('resultModal').style.display = 'flex';
+        }).catch(err => {
+            alert("복사 중 오류가 발생했습니다. 직접 드래그해서 복사해 주세요.");
+        });
+
+        // 로그 전송 (Apps Script 연동 시)
+        if (SCRIPT_URL) {
+            const formData = new URLSearchParams();
+            formData.append('name', name);
+            formData.append('total', total);
+            formData.append('type', levelText);
+            fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: formData });
+        }
+    }
+
+    // 7. 기타 UI 제어 함수
+    function closeModal() { document.getElementById('resultModal').style.display = 'none'; }
+    function updateBrandColor(val) { document.documentElement.style.setProperty('--accent-main', val); }
+
+    // 시작 시 시트 연동 로드
+    window.onload = loadDataFromSheet;
+</script>
+</body>
+</html>
